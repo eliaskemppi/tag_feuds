@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Background gradient with purple tone -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#120016" />
+      <stop offset="50%" stop-color="#2a0134" />
+      <stop offset="100%" stop-color="#3d0050" />
+    </linearGradient>
+
+    <!-- Vignette -->
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.8">
+      <stop offset="70%" stop-color="rgba(0,0,0,0)" />
+      <stop offset="100%" stop-color="rgba(0,0,0,0.6)" />
+    </radialGradient>
+
+    <!-- Purple haze spot -->
+    <radialGradient id="smokeSpot" r="1">
+      <stop offset="0%" stop-color="rgba(200,80,255,0.6)" />
+      <stop offset="100%" stop-color="rgba(200,80,255,0)" />
+    </radialGradient>
+
+    <!-- Blur filter for soft glow -->
+    <filter id="soft-blur">
+      <feGaussianBlur stdDeviation="70" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="url(#bg-grad)" />
+
+  <!-- Purple haze patches -->
+  <g filter="url(#soft-blur)">
+    <circle cx="300" cy="200" r="250" fill="url(#smokeSpot)" />
+    <circle cx="900" cy="300" r="230" fill="url(#smokeSpot)" />
+    <circle cx="1200" cy="600" r="320" fill="url(#smokeSpot)" />
+    <circle cx="600" cy="700" r="240" fill="url(#smokeSpot)" />
+    <circle cx="400" cy="500" r="200" fill="url(#smokeSpot)" />
+    <circle cx="750" cy="450" r="280" fill="url(#smokeSpot)" />
+  </g>
+
+  <!-- Subtle purple overlay for consistency -->
+  <rect width="1440" height="900" fill="rgba(160,60,220,0.1)" />
+
+  <!-- Vignette -->
+  <rect width="1440" height="900" fill="url(#vignette)" />
+</svg>
