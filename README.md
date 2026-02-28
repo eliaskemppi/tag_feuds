@@ -1,6 +1,6 @@
 # Ranked Tag Feuds: Official Community Leaderboard
 
-An offical website for a 2,000 member Discord gaming community. This website transforms raw competitive match data into an interactive dashboard, featuring Elo rankings, real-time game tracking, and seasonal analytics.
+An offical website for a 2,000 member Discord gaming community. This website transforms raw competitive match data into an interactive dashboard, featuring Elo rankings, real-time game tracking, and seasonal analytics and more.
 
 ## Technical Stack
 
@@ -14,17 +14,15 @@ An offical website for a 2,000 member Discord gaming community. This website tra
 
 - Deployment: Pterodactyl Panel
 
----
-
 ## 1. Data Engineering & API Architecture
 
-Since the database is maintained by external game servers, I built a dedicated API layer to act as a BFF (Backend-for-Frontend).
+Since the database is maintained by externally, I built a dedicated API layer to act as a BFF (Backend-for-Frontend).
 
-- Decoupled Read Access: Built a secure connection to the community's MongoDB without impacting live game-server writes.
+- **Read Access:** Built a secure connection to the community's MongoDB without impacting live game-server writes.
 
-- Specialized Endpoints: Instead of a generic "get all" API, I designed page-specific endpoints. Each page requests only the exact subset of data it needs.
+- **Specialized Endpoints:** Instead of a generic "get all" API, I designed page-specific endpoints. Each page requests only the exact subset of data it needs.
 
-- The Trade-off: While this requires more backend routes, it drastically reduces the payload size sent to the user, ensuring the site remains snappy.
+- **The Trade-off:** While this requires more backend routes, it drastically reduces the payload size sent to the user, ensuring the site remains snappy.
 
 ## 2. Structure
 
@@ -40,19 +38,19 @@ The landing page gives information on community activity.
 
 The heart of the project is a dynamic Elo-style ranking system with built-in integrity checks.
 
-- Multi-Factor Sorting: Users can sort by: Current Elo, Best Elo, Wins, Win Rate, Current Win Streak, Best Win Streak, or Total Games.
+- **Multi-Factor Sorting:** Users can sort by: Current Elo, Best Elo, Wins, Win Rate, Current Win Streak, Best Win Streak, or Total Games.
 
-- The "Statistical Significance" Filter: To maintain the leaderboard's prestige, certain stats (like Win Rate) only appear once a player hits a minimum threshold (e.g., 10 matches).
+- **The "Statistical Significance" Filter:** To maintain the leaderboard's prestige, certain stats (like Win Rate) only appear once a player hits a minimum threshold (e.g., 10 matches).
 
 - Seasonal Archiving: A season selector allows users to query historical leaderboard data.
 
 ### Player Statistics & Match History
 
-- Search Player Stats Page: Provides a look at the searched player's individual stats across different seasons. 
+- **Search Player Stats Page:** Provides a look at the searched player's individual stats across different seasons. 
 
     - Draws an Elo Over Time graph
 
-- Search Player Games: Provides a look at the searched player's games history across different seasons.
+- **Search Player Games:** Provides a look at the searched player's games history across different seasons.
 
     - I implemented immediate visual feedback using color-coded results (Green for Victory / Red for Defeat).
 
