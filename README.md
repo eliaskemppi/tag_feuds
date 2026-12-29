@@ -2,7 +2,11 @@
 
 #### https://ranked.tagfeuds.com/
 
-An offical website for a 2,000 member Discord gaming community. This website transforms raw competitive match data into an interactive dashboard, featuring Elo rankings, real-time game tracking, and seasonal analytics and more.
+The official website for a 2,000 member Discord gaming community. This website transforms raw competitive match data into an interactive dashboard, featuring Elo rankings, real-time game tracking, and seasonal analytics and more.
+
+I built the site on my own, improving it based on feedback from the community's owner.
+
+![Leaderboard](public/tagfeuds_lb.png)
 
 ## Technical Stack
 
@@ -18,13 +22,30 @@ An offical website for a 2,000 member Discord gaming community. This website tra
 
 ## 1. Data Engineering & API Architecture
 
-Since the database is maintained by externally, I built a dedicated API layer to act as a BFF (Backend-for-Frontend).
+Since the database is maintained externally, I built a dedicated API layer to act as a BFF (Backend-for-Frontend).
 
 - **Read Access:** Built a secure connection to the community's MongoDB without impacting live game-server writes.
 
 - **Specialized Endpoints:** Instead of a generic "get all" API, I designed page-specific endpoints. Each page requests only the exact subset of data it needs.
 
 - **The Trade-off:** While this requires more backend routes, it drastically reduces the payload size sent to the user, ensuring the site remains snappy.
+
+```mermaid
+flowchart LR
+    A[Browser] -->|page-specific requests| B[Next.js API routes]
+    B -->|read-only queries| C[(Community MongoDB, one database per season)]
+    B -->|current usernames| D[Mojang API]
+```
+
+| Endpoint | Used for |
+| --- | --- |
+| `/api/home-stats` | Player count, games and total game time per season |
+| `/api/leaderboard` | Elo leaderboard per season |
+| `/api/leaderboard-gp` | Gambling Points leaderboard |
+| `/api/stats` | One player's statistics |
+| `/api/games` | Live games |
+| `/api/games/by-player` | One player's match history |
+| `/api/mojang-uuid` | Username and UUID lookup |
 
 ## 2. Structure
 
@@ -90,10 +111,21 @@ When viewing an individual player’s profile, only one API request is required 
 
 ## 4. Installation & Setup
 
-Clone the repo: `git clone [url]`
+The site needs access to the community's MongoDB, which is private, so the [live site](https://ranked.tagfeuds.com/) is the easiest way to see it.
 
-Install dependencies: `npm install`
+1. Clone the repo and install dependencies:
 
-Set your MONGODB_URI and DB_NAME_S{season number} in the .env file.
+   ```bash
+   git clone https://github.com/eliaskemppi/tag_feuds.git
+   cd tag_feuds
+   npm install
+   ```
 
-Launch: `npm run start`
+2. Create a `.env` file with one database name per season:
+
+   ```text
+   MONGODB_URI=your-connection-string
+   DB_NAME_S9=your-season-9-database
+   ```
+
+3. Run in development with `npm run dev`, or build and launch with `npm run build` and `npm run start`.
